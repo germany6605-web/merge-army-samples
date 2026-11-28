@@ -213,6 +213,7 @@ h2.lose { font-size: 30px !important; color: #ff8a8a; }
 .boss-banner { position: absolute; left: 0; right: 0; top: 28%; text-align: center; animation: banner 2.4s ease-out forwards; }
 .boss-banner b { display: block; font-family: var(--font-title); font-weight: 400; font-size: 56px; color: #ff4a4a; text-shadow: 0 4px 0 #400, 0 0 30px rgba(255,60,60,.6); letter-spacing: 4px; }
 .boss-banner span { font-family: var(--font-title); font-size: 22px; text-shadow: 0 2px 0 #000; }
+.boss-banner img { display: block; width: 140px; height: 140px; margin: 0 auto 6px; border-radius: 50%; object-fit: cover; border: 4px solid #ff4a4a; box-shadow: 0 0 30px rgba(255,60,60,.6); }
 @keyframes banner { 0% { transform: scale(2); opacity: 0; } 15% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(.95); } }
 .hint { position: absolute; left: 50%; top: calc(96px + var(--safe-top)); transform: translateX(-50%); width: min(84vw, 340px); padding: 7px 12px; border-radius: 14px;
   background: rgba(8,18,32,.78); border: 2px solid rgba(255,210,80,.7); text-align: center; font-weight: 700; font-size: 14px; line-height: 1.25; animation: hintIn .3s ease-out; }

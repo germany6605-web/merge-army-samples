@@ -232,7 +232,7 @@ export class UI {
           <button class="big-btn ad ${avail ? '' : 'off'}" data-a="dailyAd">${ICON.ad}<span>${t('claimX', { x: 2 })}</span></button>
         </div>
         <div class="hint-line">${t('dailyHint')}</div>
-        <h2>${t('social')}</h2>
+        ${sup.group || sup.favorites || sup.invite || sup.leaderboard || sup.share ? `<h2>${t('social')}</h2>` : ''}
         <div class="social">
           ${sup.group ? `<button class="mid-btn wide ${d.social.group ? 'off' : ''}" data-a="group">${ICON.people} ${t('joinGroup')} <small>${coinStr(500)}</small></button>` : ''}
           ${sup.favorites ? `<button class="mid-btn wide ${d.social.fav ? 'off' : ''}" data-a="fav">${ICON.heart} ${t('favorites')} <small>${coinStr(300)}</small></button>` : ''}
@@ -583,8 +583,10 @@ export class UI {
     this.hintEl.classList.add('hidden');
   }
 
-  bossBanner(name: string) {
-    const el = h(`<div class="boss-banner"><b>${t('bossIncoming')}</b><span>${name}</span></div>`);
+  bossBanner(name: string, kind = '') {
+    // FIBO-generated portrait (public/art/boss_<kind>.jpg) is shown when present
+    const img = kind && kind !== 'heavy' ? `<img src="./art/boss_${kind}.jpg" alt="" onerror="this.remove()">` : '';
+    const el = h(`<div class="boss-banner">${img}<b>${t('bossIncoming')}</b><span>${name}</span></div>`);
     this.root.append(el);
     setTimeout(() => el.remove(), 2400);
   }

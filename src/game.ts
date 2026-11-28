@@ -322,7 +322,7 @@ export class Game implements UiActions {
         case 'bossSpawn': {
           a.roar();
           const def = BOSSES[(e.s ?? 'heavy') as keyof typeof BOSSES];
-          this.ui.bossBanner(lang === 'ru' ? def.ru : def.en);
+          this.ui.bossBanner(lang === 'ru' ? def.ru : def.en, e.s ?? '');
           this.ui.hint(TUT.boss, 'tutBoss', 3.2);
           this.vibe('heavy');
           break;
