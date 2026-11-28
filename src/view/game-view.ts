@@ -422,11 +422,13 @@ export class GameView {
       this.soldiers = new Crowd(soldierGeometry(w.tier, tierDef(w.tier).weapon), w.maxVis, { swing: 0.8, bob: 0.06, hip: 0.42, shoulder: 0.78, roughness: 0.7, glow: 1, rim: 0x3a5a2a });
       this.root.add(this.soldiers.mesh);
     }
-    const running = w.phase === 'run' ? 1 : 0.15;
+    // in the hub the squad idles (gentle sway) instead of freezing mid-stride
+    const running = this.menu ? 0.12 : w.phase === 'run' ? 1 : 0.15;
     this.soldiers.begin();
     this.blobs.begin();
     for (let i = 0; i < w.vis; i++) {
-      this.soldiers.push(w.px[i], w.py[i], w.pz[i], 0, UNIT_SCALE, w.anim[i], 0, 1, running);
+      const ph = this.menu ? this.time * 2.2 + i * 0.7 : w.anim[i];
+      this.soldiers.push(w.px[i], w.py[i], w.pz[i], 0, UNIT_SCALE, ph, 0, 1, running);
       this.blobs.push(w.px[i], w.pz[i], 0.36 * UNIT_SCALE);
     }
     this.soldiers.end();
@@ -662,8 +664,8 @@ export class GameView {
     if (this.menu) {
       cam.fov = portrait ? 62 : 48;
       const sway = Math.sin(this.time * 0.25) * 2.2;
-      tx = 0.9 + sway * 0.5; ty = 2.4; tz = w.sz + 7;
-      lookX = 0; lookY = -0.8; lookZ = w.sz - 12;
+      tx = 0.5 + sway * 0.25; ty = 2.4; tz = w.sz + 7;
+      lookX = 0.15; lookY = -0.8; lookZ = w.sz - 12;
     } else {
       cam.fov = portrait ? 60 : 46;
       const fov = THREE.MathUtils.degToRad(cam.fov);
