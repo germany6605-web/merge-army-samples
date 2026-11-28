@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1b2e" />
+    <title>Бравый отряд — штурм моста</title>
+    <link rel="icon" href="./art/icon_512.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d1b2e; overflow: hidden; touch-action: none; }
+      #loading { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(ellipse at 50% 30%, #2a5fa0 0%, #0d1b2e 70%) center/cover; color: #fff; font: 700 18px system-ui, sans-serif; transition: opacity .5s; }
+      #loading.done { opacity: 0; pointer-events: none; }
+      #loading .logo { font-size: 34px; letter-spacing: 1px; text-shadow: 0 3px 0 #0a1424, 0 0 24px rgba(80,170,255,.6); margin-bottom: 6px; }
+      #loading .sub { opacity: .8; font-size: 15px; margin-bottom: 28px; }
+      #loading .bar { width: min(260px, 70vw); height: 12px; border-radius: 8px; background: rgba(255,255,255,.15); overflow: hidden; }
+      #loading .bar i { display: block; width: 5%; height: 100%; background: linear-gradient(90deg, #ffb13b, #ffd34d); transition: width .25s; }
+      #loading .art { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .55; }
+      #loading .err { padding: 20px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+      <div id="labels"></div>
+      <div id="ui"></div>
+    </div>
+    <div id="loading">
+      <div class="art" style="background-image:url(./art/splash.jpg)"></div>
+      <div class="logo" style="position:relative">Бравый отряд</div>
+      <div class="sub" style="position:relative">Штурм моста</div>
+      <div class="bar" style="position:relative"><i></i></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "brave-squad-3d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Бравый отряд: штурм моста — 3D gate-runner shooter for VK Games and OK (HTML5, Three.js)",
+  "type": "module",
+  "homepage": ".",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host --port 4173",
+    "typecheck": "tsc --noEmit",
+    "balance": "tsx tools/sim/balance.ts",
+    "art:fibo": "node tools/fibo/generate.mjs",
+    "predeploy": "npm run build",
+    "deploy": "vk-miniapps-deploy"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "5.3.0",
+    "@fontsource/russo-one": "5.3.0",
+    "@vkontakte/vk-bridge": "3.0.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "@vkontakte/vk-miniapps-deploy": "1.0.3",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}
