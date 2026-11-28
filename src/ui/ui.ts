@@ -153,10 +153,10 @@ export class UI {
             return `<i class="${lv < d.level ? 'done' : lv === d.level ? 'cur' : ''} ${isBossLevel(lv) ? 'boss' : ''}">${isBossLevel(lv) ? ICON.skull : lv}</i>`;
           }).join('<b></b>')}</div>
         </div>
-        <div class="squad-card">
+        <div class="spacer"></div>
+        <div class="squad-pill">
           <img src="${unitImg(tier)}" alt="">
-          <div><div class="k">${t('squadPower')}</div><div class="v">${lang === 'ru' ? tierDef(tier).ru : tierDef(tier).en} <small>${t('unitTier')} ${tier}</small></div>
-          <div class="k">${t('startSoldiers')}</div><div class="v">${this.meta.startSoldiers()}</div></div>
+          <span><b>${lang === 'ru' ? tierDef(tier).ru : tierDef(tier).en}</b><small>${t('unitTier')} ${tier} · ${t('startSoldiers')}: ${this.meta.startSoldiers()}</small></span>
         </div>
         <button class="big-btn play" data-a="play">${t('play')}</button>
         <div class="side-btns">
@@ -558,6 +558,8 @@ export class UI {
 
   float(x: number, y: number, text: string, cls = '') {
     const el = h(`<div class="float ${cls}">${text}</div>`);
+    const margin = Math.min(110, window.innerWidth * 0.28);
+    x = Math.max(margin, Math.min(window.innerWidth - margin, x));
     el.style.left = x + 'px';
     el.style.top = y + 'px';
     this.labels.append(el);

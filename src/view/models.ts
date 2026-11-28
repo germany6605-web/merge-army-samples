@@ -149,7 +149,7 @@ export function robotGeometry(kind: 'grunt' | 'brute' | 'shield' | 'bomber', loo
 
 /** Ally mech (bigger, olive & gold). Returns rig parts for simple animation. */
 export function buildMech(): { root: THREE.Group; legL: THREE.Object3D; legR: THREE.Object3D; torso: THREE.Object3D } {
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.55 });
+  const mat = glowMaterial(0.42, 0.55);
   const root = new THREE.Group();
   const mk = (fn: (b: GeoBuilder) => void) => {
     const b = new GeoBuilder();
@@ -182,7 +182,7 @@ export function buildMech(): { root: THREE.Group; legL: THREE.Object3D; legR: TH
 }
 
 export function buildDrone(): { root: THREE.Group; rotors: THREE.Object3D[] } {
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.6 });
+  const mat = glowMaterial(0.4, 0.6);
   const root = new THREE.Group();
   const b = new GeoBuilder();
   b.box(0.7, 0.22, 0.9, 0, 0, 0, 0x55632e).box(0.5, 0.12, 0.3, 0, -0.14, -0.2, 0x2c2f34).box(0.3, 0.06, 0.04, 0, 0, -0.46, 0x7cf9ff, { glow: 2.5 });
@@ -214,9 +214,26 @@ export interface BossRig {
   materials: THREE.MeshStandardMaterial[];
 }
 
+/** Standard material that also renders the per-vertex aGlow attribute as emission (visors, cores, lights). */
+export function glowMaterial(roughness: number, metalness: number): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aGlow;\nvarying float vGlowV;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlowV = aGlow;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vGlowV;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vGlowV;');
+  };
+  m.customProgramCacheKey = () => 'glow-v1';
+  return m;
+}
+
+const lighten = (hex: number, k: number) => new THREE.Color(hex).lerp(new THREE.Color(0xffffff), k).getHex();
+
 /** Bosses: heavy droid, colossus, crab tank, titan. Unit size (scaled by the view). */
 export function buildBoss(kind: string, look: RobotLook): BossRig {
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.5 });
+  const mat = glowMaterial(0.38, 0.62);
   const mk = (fn: (b: GeoBuilder) => void) => {
     const b = new GeoBuilder();
     fn(b);
@@ -232,26 +249,37 @@ export function buildBoss(kind: string, look: RobotLook): BossRig {
   const legs: THREE.Object3D[] = [];
   let core: THREE.Mesh | null = null;
   const A = look.armor, D = look.dark, V = look.visor;
+  const AL = lighten(A, 0.25); // highlight plates
+  const M = 0x8a919c; // bare metal
+  const J = 0x2a2d33; // joints
 
   if (kind === 'crab') {
-    torso.position.y = 0.75;
+    torso.position.y = 0.8;
     torso.add(mk((b) => {
-      b.box(1.7, 0.55, 1.3, 0, 0.1, 0, A).box(1.3, 0.3, 1.0, 0, 0.5, 0, D).box(0.9, 0.1, 0.05, 0, 0.18, -0.67, V, { glow: 2.2 });
-      b.box(0.5, 0.35, 0.6, 0, 0.8, 0, A);
+      b.box(1.8, 0.5, 1.4, 0, 0.1, 0, A).box(1.5, 0.12, 1.2, 0, 0.42, 0, AL).box(1.2, 0.3, 0.9, 0, 0.6, 0.05, D);
+      b.box(1.0, 0.1, 0.05, 0, 0.16, -0.72, V, { glow: 2.4 }).box(0.25, 0.1, 0.05, -0.6, 0.16, -0.72, V, { glow: 2.4 }).box(0.25, 0.1, 0.05, 0.6, 0.16, -0.72, V, { glow: 2.4 });
+      b.cyl(0.32, 0.3, 0, 0.88, 0.05, AL).cyl(0.2, 0.12, 0, 1.08, 0.05, D);
+      for (const side of [-1, 1]) b.box(0.08, 0.3, 1.2, side * 0.92, 0.1, 0, M).sphere(0.1, side * 0.5, 0.75, -0.42, V, { glow: 2.2 });
     }));
     for (const side of [-1, 1]) {
       const arm = side < 0 ? armL : armR;
-      arm.position.set(side * 0.55, 0.85 + 0.75, 0);
+      arm.position.set(side * 0.55, 0.8 + 0.95, 0.05);
       arm.add(mk((b) => {
-        b.box(0.32, 0.32, 0.5, 0, 0, 0, D).cyl(0.11, 1.2, 0, 0.02, -0.75, 0x3a3d42, {}, Math.PI / 2).cyl(0.15, 0.16, 0, 0.02, -1.35, V, { glow: 2 }, Math.PI / 2);
+        b.box(0.36, 0.34, 0.55, 0, 0, 0, D).box(0.3, 0.08, 0.5, 0, 0.2, 0, AL);
+        b.cyl(0.12, 1.25, 0, 0.02, -0.8, M, {}, Math.PI / 2, 0, 0, 'hi').cyl(0.16, 0.25, 0, 0.02, -0.3, J, {}, Math.PI / 2, 0, 0, 'hi');
+        b.cyl(0.15, 0.14, 0, 0.02, -1.42, V, { glow: 2.4 }, Math.PI / 2, 0, 0, 'hi');
       }));
     }
     for (let i = 0; i < 6; i++) {
       const side = i < 3 ? -1 : 1;
       const k = (i % 3) - 1;
       const leg = new THREE.Group();
-      leg.position.set(side * 0.8, 0.75, k * 0.45);
-      leg.add(mk((b) => b.box(0.7, 0.14, 0.14, side * 0.35, 0.1, 0, D, {}, 0, 0, side * -0.5).box(0.12, 0.7, 0.12, side * 0.75, -0.35, 0, A, {}, 0, 0, side * 0.25)));
+      leg.position.set(side * 0.85, 0.8, k * 0.48);
+      leg.add(mk((b) => b
+        .box(0.75, 0.16, 0.16, side * 0.36, 0.12, 0, D, {}, 0, 0, side * -0.5)
+        .sphere(0.12, side * 0.72, 0.32, 0, J)
+        .box(0.14, 0.78, 0.14, side * 0.82, -0.32, 0, A, {}, 0, 0, side * 0.25)
+        .cone(0.08, 0.2, side * 0.92, -0.76, 0, M, {}, Math.PI)));
       legs.push(leg);
       root.add(leg);
     }
@@ -262,36 +290,60 @@ export function buildBoss(kind: string, look: RobotLook): BossRig {
   const tall = kind === 'titan';
   const bulky = kind === 'colossus';
   const hip = tall ? 1.2 : 1.0;
+  const w = bulky ? 1.35 : 1.05;
+  const h = tall ? 1.15 : 0.9;
   for (const side of [-1, 1]) {
     const leg = new THREE.Group();
     leg.position.set(side * (bulky ? 0.42 : 0.35), hip, 0);
-    leg.add(mk((b) => b.box(0.34, hip * 0.55, 0.38, 0, -hip * 0.27, 0, D).box(0.3, hip * 0.45, 0.34, 0, -hip * 0.75, 0, A).box(0.42, 0.14, 0.56, 0, -hip + 0.07, -0.06, 0x24262b)));
+    leg.add(mk((b) => b
+      .cyl(0.17, hip * 0.5, 0, -hip * 0.25, 0, J)
+      .box(0.36, hip * 0.36, 0.3, 0, -hip * 0.22, -0.04, A)
+      .sphere(0.17, 0, -hip * 0.52, 0, M)
+      .box(0.32, hip * 0.42, 0.36, 0, -hip * 0.76, 0, A)
+      .box(0.26, hip * 0.2, 0.06, 0, -hip * 0.72, -0.2, AL)
+      .box(0.44, 0.16, 0.62, 0, -hip + 0.08, -0.08, J)));
     legs.push(leg);
     root.add(leg);
   }
   torso.position.y = hip;
   torso.add(mk((b) => {
-    const w = bulky ? 1.35 : 1.05, h = tall ? 1.15 : 0.9;
-    b.box(w, h, 0.75, 0, h / 2 + 0.05, 0, A).box(w * 0.7, h * 0.5, 0.1, 0, h * 0.55, -0.4, D);
-    b.box(w * 1.05, 0.14, 0.8, 0, 0.06, 0, D);
-    if (bulky) for (const side of [-1, 1]) b.box(0.5, 0.3, 0.7, side * 0.8, h - 0.02, 0, D).cone(0.1, 0.3, side * 0.8, h + 0.25, 0, 0x8b9099);
+    b.cyl(w * 0.32, 0.3, 0, 0.12, 0, J); // waist
+    b.box(w, h * 0.72, 0.78, 0, h * 0.62, 0, A); // chest
+    b.box(w * 0.86, h * 0.36, 0.1, 0, h * 0.66, -0.42, AL); // chest plate
+    b.box(w * 0.12, h * 0.46, 0.06, -w * 0.38, h * 0.6, -0.44, V, { glow: 0.8 }).box(w * 0.12, h * 0.46, 0.06, w * 0.38, h * 0.6, -0.44, V, { glow: 0.8 });
+    b.box(w * 0.62, h * 0.2, 0.7, 0, h * 0.2, 0, D); // abdomen
+    b.box(w * 0.9, 0.06, 0.05, 0, h * 0.28, -0.36, V, { glow: 0.8 });
+    b.box(w * 0.5, h * 0.4, 0.3, 0, h * 0.68, 0.48, D); // back reactor
+    b.cyl(0.08, 0.5, -w * 0.18, h * 1.0, 0.5, M).cyl(0.08, 0.5, w * 0.18, h * 1.0, 0.5, M);
+    for (const side of [-1, 1]) {
+      b.sphere(bulky ? 0.36 : 0.28, side * (w / 2 + 0.12), h * 0.92, 0, AL); // shoulder pads
+      if (bulky) b.cone(0.09, 0.34, side * (w / 2 + 0.16), h * 1.26, 0, M).cone(0.07, 0.24, side * (w / 2 + 0.36), h * 1.1, 0, M, {}, 0, 0, -side * 0.8);
+    }
   }));
-  core = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 10), new THREE.MeshBasicMaterial({ color: V, toneMapped: false }));
-  core.position.set(0, (tall ? 1.15 : 0.9) * 0.55, -0.47);
+  core = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(V).multiplyScalar(1.4), toneMapped: false }));
+  core.position.set(0, h * 0.66, -0.49);
   torso.add(core);
-  head.position.y = (tall ? 1.15 : 0.9) + 0.1;
+  head.position.y = h + 0.05;
   head.add(mk((b) => {
-    b.box(0.5, 0.38, 0.45, 0, 0.19, 0, A).box(0.42, 0.09, 0.06, 0, 0.22, -0.24, V, { glow: 2.4 });
-    b.cyl(0.02, 0.3, 0.16, 0.5, 0, 0x8b9099).sphere(0.05, 0.16, 0.66, 0, V, { glow: 2 });
+    b.box(0.54, 0.4, 0.5, 0, 0.2, 0, A).box(0.6, 0.1, 0.56, 0, 0.42, 0, AL);
+    b.box(0.44, 0.1, 0.06, 0, 0.22, -0.26, V, { glow: 2.6 });
+    b.box(0.2, 0.16, 0.12, 0, 0.06, -0.24, J);
+    b.cyl(0.02, 0.34, 0.18, 0.62, 0, M).sphere(0.05, 0.18, 0.8, 0, V, { glow: 2.4 });
+    if (tall) b.cone(0.16, 0.3, 0, 0.62, 0.05, AL);
   }));
   torso.add(head);
   for (const side of [-1, 1]) {
     const arm = side < 0 ? armL : armR;
-    arm.position.set(side * ((bulky ? 1.35 : 1.05) / 2 + 0.2), (tall ? 1.15 : 0.9) - 0.1, 0);
+    arm.position.set(side * (w / 2 + 0.22), h * 0.88, 0);
     arm.add(mk((b) => {
-      b.box(0.3, 0.3, 0.3, 0, 0, 0, D).box(0.24, 0.6, 0.26, 0, -0.42, 0, A);
-      if (tall && side > 0) b.cyl(0.09, 0.6, 0, -0.85, -0.2, 0x3a3d42, {}, 0.6).cyl(0.12, 0.1, 0, -1.05, -0.45, V, { glow: 2.2 }, 0.6);
-      else b.box(bulky ? 0.5 : 0.36, bulky ? 0.45 : 0.32, bulky ? 0.5 : 0.36, 0, -0.85, 0, 0x2a2c31);
+      b.sphere(0.18, 0, 0, 0, J).cyl(0.13, 0.5, 0, -0.3, 0, M);
+      b.box(0.3, 0.5, 0.32, 0, -0.66, 0, A).box(0.32, 0.12, 0.34, 0, -0.44, 0, AL);
+      if (tall && side > 0) {
+        b.cyl(0.11, 0.7, 0, -1.0, -0.22, M, {}, 0.6, 0, 0, 'hi').cyl(0.15, 0.12, 0, -1.25, -0.5, V, { glow: 2.4 }, 0.6, 0, 0, 'hi');
+      } else {
+        const f = bulky ? 0.56 : 0.4;
+        b.box(f, f * 0.85, f, 0, -1.0, 0, J).box(f * 0.9, 0.08, f * 0.4, 0, -0.98, -f * 0.45, V, { glow: 1.6 });
+      }
     }));
     torso.add(arm);
   }

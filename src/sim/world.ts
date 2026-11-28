@@ -927,7 +927,7 @@ export class World {
       a.anim += dt;
       if (a.kind === 'mech') {
         const side = this.sx > 0 ? -1 : 1;
-        const tx = Math.max(-ROAD_HALF + 1, Math.min(ROAD_HALF - 1, this.sx + side * (this.rx + 1.7)));
+        const tx = Math.max(-ROAD_HALF + 1.1, Math.min(ROAD_HALF - 1.1, this.sx + side * (this.rx + 1.15)));
         a.x += (tx - a.x) * Math.min(1, dt * 3);
         a.z += (this.sz - this.rz * 0.5 - 0.6 - a.z) * Math.min(1, dt * 4);
         a.fireT -= dt;

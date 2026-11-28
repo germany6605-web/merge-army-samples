@@ -49,6 +49,7 @@ export class GameView {
   private stripes = stripeTexture();
   private padTextures = new Map<number, THREE.CanvasTexture>();
   private hitBudget = 0;
+  private squadLight: THREE.PointLight | null = null;
 
   constructor(private r: Renderer, readonly world: World) {
     const spec = world.spec;
@@ -56,6 +57,10 @@ export class GameView {
     this.biome = this.env.biome;
     r.setExposure(this.biome.exposure);
     r.scene.add(this.root);
+    if (this.biome.squadLight) {
+      this.squadLight = new THREE.PointLight(0xfff0d8, this.biome.squadLight, 0, 1.7);
+      this.root.add(this.squadLight);
+    }
 
     const maxVis = world.maxVis;
     this.soldierTier = world.tier;
@@ -464,6 +469,7 @@ export class GameView {
     this.debris.update(dt);
     this.rings.update(dt);
     this.updateCamera(dt);
+    this.squadLight?.position.set(w.sx, 6.5, w.sz - 1.5);
     this.env.update(this.time, this.r.camera, w.sz, w.sx);
     this.r.render();
   }
@@ -656,8 +662,8 @@ export class GameView {
     if (this.menu) {
       cam.fov = portrait ? 62 : 48;
       const sway = Math.sin(this.time * 0.25) * 2.2;
-      tx = 2.6 + sway * 0.6; ty = 3.2; tz = w.sz + 8.5;
-      lookX = -0.4; lookY = 2.4; lookZ = w.sz - 22;
+      tx = 0.9 + sway * 0.5; ty = 2.4; tz = w.sz + 7;
+      lookX = 0; lookY = -0.8; lookZ = w.sz - 12;
     } else {
       cam.fov = portrait ? 60 : 46;
       const fov = THREE.MathUtils.degToRad(cam.fov);

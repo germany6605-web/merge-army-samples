@@ -31,6 +31,8 @@ export interface Biome {
   decor: 'islands' | 'mesas' | 'city' | 'icebergs' | 'volcano';
   robot: { armor: number; dark: number; visor: number };
   exposure: number;
+  /** warm light that follows the squad in dark biomes (candela, 0 = off) */
+  squadLight?: number;
 }
 
 export const BIOMES: Biome[] = [
@@ -50,10 +52,10 @@ export const BIOMES: Biome[] = [
   },
   {
     ru: 'Неон-сити', en: 'Neon City',
-    skyTop: 0x0a0a2a, skyHorizon: 0x47206e, skyBottom: 0x1a0f3a, sun: 0x9fb6ff, sunIntensity: 1.1, sunDir: [0.3, 0.8, 0.4],
-    hemiSky: 0x6f5cff, hemiGround: 0x1b1430, hemiIntensity: 1.2, fog: 0x1d1240, fogNear: 60, fogFar: 260,
-    ground: 'water', deep: 0x070718, shallow: 0x1a1550, road: '#3a3d4a', roadLine: '#59f3ff', roadEdge: '#ff4fd8',
-    deck: 0x2b2d38, rail: 0xff3fd2, lamp: 0x6ff7ff, decor: 'city', robot: { armor: 0xff8a1f, dark: 0x2a2430, visor: 0xff3b6b }, exposure: 1.15,
+    skyTop: 0x0a0a2a, skyHorizon: 0x47206e, skyBottom: 0x1a0f3a, sun: 0xb7c8ff, sunIntensity: 1.8, sunDir: [0.3, 0.8, 0.4],
+    hemiSky: 0x8f7cff, hemiGround: 0x2b2450, hemiIntensity: 2.0, fog: 0x1d1240, fogNear: 60, fogFar: 260,
+    ground: 'water', deep: 0x070718, shallow: 0x1a1550, road: '#4d5164', roadLine: '#59f3ff', roadEdge: '#ff4fd8',
+    deck: 0x2b2d38, rail: 0xff3fd2, lamp: 0x6ff7ff, decor: 'city', robot: { armor: 0xff8a1f, dark: 0x2a2430, visor: 0xff3b6b }, exposure: 1.3, squadLight: 70,
   },
   {
     ru: 'Ледяной перевал', en: 'Frozen Pass',
@@ -65,9 +67,9 @@ export const BIOMES: Biome[] = [
   {
     ru: 'Вулкан', en: 'Volcano',
     skyTop: 0x2a0c0c, skyHorizon: 0xa8341c, skyBottom: 0x3a120a, sun: 0xffb37a, sunIntensity: 1.8, sunDir: [0.4, 0.7, -0.5],
-    hemiSky: 0xff9a6a, hemiGround: 0x2a0d06, hemiIntensity: 1.0, fog: 0x5a1c10, fogNear: 60, fogFar: 240,
+    hemiSky: 0xff9a6a, hemiGround: 0x3a160c, hemiIntensity: 1.45, fog: 0x5a1c10, fogNear: 60, fogFar: 240,
     ground: 'lava', deep: 0x3a0a02, shallow: 0xff5a14, road: '#4a4442', roadLine: '#ffb03a', roadEdge: '#ff6a2a',
-    deck: 0x3b3431, rail: 0x1f1b1a, lamp: 0xffa04a, decor: 'volcano', robot: { armor: 0x5f6f86, dark: 0x22252b, visor: 0x7cf9ff }, exposure: 1.05,
+    deck: 0x3b3431, rail: 0x1f1b1a, lamp: 0xffa04a, decor: 'volcano', robot: { armor: 0x5f6f86, dark: 0x22252b, visor: 0x7cf9ff }, exposure: 1.15, squadLight: 40,
   },
 ];
 

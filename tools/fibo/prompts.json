@@ -1,0 +1,130 @@
+{
+  "_comment": "Structured prompts in Bria FIBO's JSON caption format. Each asset is generated once, then cover-cropped to every output size by tools/art/placeholders.py --fit. Keep the style block identical across assets so the art reads as one set.",
+  "style": {
+    "style_medium": "stylized 3D render, mobile game key art",
+    "artistic_style": "chunky chibi proportions, clean bevelled shapes, soft global illumination, crisp rim light, vibrant saturated colors, Pixar-like polish",
+    "context": "Key art for an original mobile/social game 'Brave Squad: Bridge Assault' (VK and Odnoklassniki). Original characters, no logos, no existing franchise."
+  },
+  "assets": [
+    {
+      "id": "splash",
+      "aspect_ratio": "9:16",
+      "seed": 4101,
+      "outputs": [{ "path": "public/art/splash.jpg", "size": "1080x1920", "title": true }],
+      "prompt": "Vertical game key art: a squad of chibi soldiers in olive uniforms, tan tactical vests, olive helmets and glowing yellow goggles charges toward the viewer along a long suspension bridge over a turquoise sea, the front soldier holds a green rocket launcher; behind them glowing blue '+10' and violet 'x2' energy gates; far down the bridge a horde of small red scrap robots and one giant red robot boss with a glowing core; sunny day, big white clouds; empty sky at the top for a logo.",
+      "structured": {
+        "short_description": "A heroic squad of chibi soldiers runs across a sunny suspension bridge toward a robot horde, glowing number gates in between, open sky at the top for a title.",
+        "objects": [
+          { "description": "lead chibi soldier with a green rocket launcher on the shoulder", "location": "bottom center, foreground", "relative_size": "large within frame", "shape_and_color": "olive uniform, tan tactical vest, olive helmet, yellow glowing goggles", "pose": "dynamic running stride toward the camera", "expression": "determined", "action": "charging forward", "number_of_objects": 1 },
+          { "description": "chibi soldiers with rifles following the leader", "location": "bottom left and bottom right, behind the leader", "relative_size": "medium", "shape_and_color": "olive and tan, yellow goggles", "action": "running and firing yellow tracer bullets forward", "number_of_objects": 8 },
+          { "description": "translucent glowing energy gates with big numbers '+10' and 'x2'", "location": "middle of the bridge", "relative_size": "medium", "shape_and_color": "left gate bright blue, right gate violet, white numbers with dark outline", "texture": "glass-like hologram with bloom" },
+          { "description": "horde of small red scrap robots with glowing visors", "location": "upper middle, far end of the bridge", "relative_size": "small", "number_of_objects": 60 },
+          { "description": "giant red robot boss with a glowing yellow chest core and heavy fists", "location": "upper center, behind the horde", "relative_size": "medium" }
+        ],
+        "background_setting": "long grey suspension bridge with white lane markings, blue railings and tall pylons with cables, turquoise sea and small green islands on both sides, bright blue sky with white clouds",
+        "lighting": { "conditions": "bright midday sun", "direction": "from the upper left", "shadows": "soft contact shadows under every character" },
+        "aesthetics": { "composition": "strong central perspective along the bridge, characters in the lower half, clean empty sky in the top 25%", "color_scheme": "olive green and tan heroes against blue sky and sea, red enemies, glowing blue and violet gates", "mood_atmosphere": "heroic, energetic, playful", "preference_score": "very high", "aesthetic_score": "very high" },
+        "photographic_characteristics": { "depth_of_field": "deep, slight blur on the far horde", "focus": "lead soldier", "camera_angle": "low angle behind the gates looking along the bridge", "lens_focal_length": "28mm" },
+        "text_render": []
+      }
+    },
+    {
+      "id": "cover",
+      "aspect_ratio": "16:9",
+      "seed": 4102,
+      "outputs": [
+        { "path": "public/art/cover_1920x1080.jpg", "size": "1920x1080", "title": true },
+        { "path": "public/art/cover_1120x630.jpg", "size": "1120x630", "title": true },
+        { "path": "public/art/snippet_537x240.jpg", "size": "537x240", "title": false }
+      ],
+      "prompt": "Wide game key art: three chibi soldiers in olive uniforms with yellow goggles (rifle, rocket launcher, machine gun) stand heroically on a suspension bridge over the sea, glowing blue '+10' and violet 'x2' gates behind them, a red robot horde and a giant robot boss far away, golden sun rays; empty space at the top center for a logo.",
+      "structured": {
+        "short_description": "Three heroic chibi soldiers pose on a sunny bridge with glowing gates and a distant robot horde, wide banner composition with room for a logo at the top.",
+        "objects": [
+          { "description": "chibi soldier with a rocket launcher", "location": "center", "relative_size": "large", "shape_and_color": "olive uniform, tan vest, olive helmet, yellow goggles", "pose": "heroic stance aiming forward" },
+          { "description": "chibi soldier with an assault rifle", "location": "left of center", "relative_size": "medium" },
+          { "description": "chibi soldier with a machine gun and ammo belt", "location": "right of center", "relative_size": "medium" },
+          { "description": "glowing energy gates labelled '+10' (blue) and 'x2' (violet)", "location": "behind the soldiers", "relative_size": "medium" },
+          { "description": "red scrap robot horde and a giant robot boss", "location": "far background on the bridge", "relative_size": "small" }
+        ],
+        "background_setting": "suspension bridge with pylons and cables over a turquoise sea, islands, bright sky with sun rays",
+        "lighting": { "conditions": "golden late-morning sun with god rays", "direction": "back-left", "shadows": "soft" },
+        "aesthetics": { "composition": "characters in the lower two thirds, centered group, clean sky band at the top for the title", "color_scheme": "blue and gold with olive heroes and red enemies", "mood_atmosphere": "epic and friendly", "preference_score": "very high", "aesthetic_score": "very high" },
+        "photographic_characteristics": { "depth_of_field": "medium", "focus": "the three soldiers", "camera_angle": "slightly low, frontal", "lens_focal_length": "35mm" },
+        "text_render": []
+      }
+    },
+    {
+      "id": "icon",
+      "aspect_ratio": "1:1",
+      "seed": 4103,
+      "outputs": [
+        { "path": "public/art/icon_576.png", "size": "576x576" },
+        { "path": "public/art/icon_512.png", "size": "512x512" },
+        { "path": "public/art/icon_278.png", "size": "278x278" },
+        { "path": "public/art/icon_190.png", "size": "190x190" }
+      ],
+      "prompt": "App icon: close-up of a cheerful chibi soldier in an olive helmet with glowing yellow goggles holding a green rocket launcher, bright orange sunburst background, a small glowing blue 'x10' badge in the top right corner, bold readable silhouette.",
+      "structured": {
+        "short_description": "Bold app icon of a chibi soldier with a rocket launcher on an orange sunburst background with a small glowing 'x10' badge.",
+        "objects": [
+          { "description": "chibi soldier, head and torso", "location": "center", "relative_size": "fills most of the frame", "shape_and_color": "olive helmet and uniform, tan vest, glowing yellow goggles", "expression": "confident grin", "pose": "rocket launcher on the right shoulder" },
+          { "description": "small glowing hologram badge reading 'x10'", "location": "top right corner", "relative_size": "small", "shape_and_color": "bright blue with white text" }
+        ],
+        "background_setting": "orange-to-red radial sunburst",
+        "lighting": { "conditions": "studio key light with strong rim light", "direction": "front-left", "shadows": "minimal" },
+        "aesthetics": { "composition": "centered, high contrast silhouette readable at 64px", "color_scheme": "orange, olive, gold, blue accent", "mood_atmosphere": "fun and bold", "preference_score": "very high", "aesthetic_score": "very high" },
+        "photographic_characteristics": { "depth_of_field": "shallow", "focus": "soldier face", "camera_angle": "eye level", "lens_focal_length": "50mm" },
+        "text_render": [{ "text": "x10", "location": "top right badge", "size": "small", "color": "white", "font": "bold rounded sans" }]
+      }
+    },
+    {
+      "id": "boss_colossus",
+      "aspect_ratio": "1:1",
+      "seed": 4201,
+      "outputs": [{ "path": "public/art/boss_colossus.jpg", "size": "512x512" }],
+      "prompt": "Portrait of a giant boxy red-and-gold scrap robot boss 'Colossus' with spiked shoulder pads, huge fists and a glowing yellow chest core, standing on a bridge, dramatic low angle, menacing but cartoony.",
+      "structured": {
+        "short_description": "Menacing cartoony giant robot boss with a glowing chest core, low angle portrait.",
+        "objects": [{ "description": "giant robot boss Colossus", "location": "center", "relative_size": "fills the frame", "shape_and_color": "red armor plates with gold trim, dark steel joints, glowing yellow visor and chest core", "pose": "raising both fists", "action": "about to smash the ground" }],
+        "background_setting": "bridge deck and stormy orange sky",
+        "lighting": { "conditions": "dramatic backlight with glowing core", "direction": "from below and behind", "shadows": "strong" },
+        "aesthetics": { "composition": "centered heroic portrait", "color_scheme": "red, gold, yellow glow", "mood_atmosphere": "threatening yet playful", "preference_score": "very high", "aesthetic_score": "very high" },
+        "photographic_characteristics": { "depth_of_field": "shallow", "focus": "robot face and core", "camera_angle": "low angle", "lens_focal_length": "24mm" },
+        "text_render": []
+      }
+    },
+    {
+      "id": "boss_crab",
+      "aspect_ratio": "1:1",
+      "seed": 4202,
+      "outputs": [{ "path": "public/art/boss_crab.jpg", "size": "512x512" }],
+      "prompt": "Portrait of a six-legged violet crab tank robot boss with twin glowing cyan cannons, desert canyon bridge background, cartoony 3D.",
+      "structured": {
+        "short_description": "Six-legged crab tank robot boss with twin cannons on a canyon bridge.",
+        "objects": [{ "description": "crab tank robot boss", "location": "center", "relative_size": "fills the frame", "shape_and_color": "violet armor, dark steel legs, glowing cyan cannon muzzles and visor strip", "pose": "crouched, cannons aimed at the viewer" }],
+        "background_setting": "red canyon with mesas at sunset, bridge deck",
+        "lighting": { "conditions": "warm sunset light", "direction": "side", "shadows": "long" },
+        "aesthetics": { "composition": "centered", "color_scheme": "violet, cyan, orange", "mood_atmosphere": "tense, cartoony", "preference_score": "very high", "aesthetic_score": "very high" },
+        "photographic_characteristics": { "depth_of_field": "shallow", "focus": "cannons", "camera_angle": "eye level", "lens_focal_length": "35mm" },
+        "text_render": []
+      }
+    },
+    {
+      "id": "boss_titan",
+      "aspect_ratio": "1:1",
+      "seed": 4203,
+      "outputs": [{ "path": "public/art/boss_titan.jpg", "size": "512x512" }],
+      "prompt": "Portrait of a tall orange titan robot boss with a pink glowing chest reactor and a laser cannon arm, neon city night skyline behind, cartoony 3D.",
+      "structured": {
+        "short_description": "Tall orange titan robot with a laser arm and glowing reactor in a neon city at night.",
+        "objects": [{ "description": "titan robot boss", "location": "center", "relative_size": "fills the frame", "shape_and_color": "orange armor, dark joints, pink glowing reactor and visor", "pose": "laser cannon arm charging" }],
+        "background_setting": "neon city skyline at night with magenta and cyan lights, bridge with neon rails",
+        "lighting": { "conditions": "neon night lighting", "direction": "rim light from behind", "shadows": "soft" },
+        "aesthetics": { "composition": "centered", "color_scheme": "orange, magenta, cyan on deep navy", "mood_atmosphere": "epic night battle", "preference_score": "very high", "aesthetic_score": "very high" },
+        "photographic_characteristics": { "depth_of_field": "shallow", "focus": "reactor", "camera_angle": "low angle", "lens_focal_length": "28mm" },
+        "text_render": []
+      }
+    }
+  ]
+}
