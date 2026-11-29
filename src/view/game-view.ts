@@ -667,15 +667,20 @@ export class GameView {
       tx = 0.5 + sway * 0.25; ty = 2.4; tz = w.sz + 7;
       lookX = 0.15; lookY = -0.8; lookZ = w.sz - 12;
     } else {
-      cam.fov = portrait ? 60 : 46;
+      cam.fov = portrait ? 60 : 50;
       const fov = THREE.MathUtils.degToRad(cam.fov);
       // fit the road width at the squad's depth, then add room for big formations / the boss
       let dist = 6.4 / (Math.tan(fov / 2) * Math.min(aspect, 1.2));
-      dist = Math.max(14, Math.min(24, dist)) + Math.max(0, w.rz - 2) * 0.7 + (w.phase === 'boss' ? 4 : 0);
+      dist = Math.max(portrait ? 14 : 19, Math.min(26, dist)) + Math.max(0, w.rz - 2) * 0.7 + (w.phase === 'boss' ? 4 : 0);
       const pitch = THREE.MathUtils.degToRad(w.phase === 'boss' ? 36 : 40);
+      // place the look point so the squad always sits in the lower part of the frame
+      // (works for tall phones and wide desktop / VK iframe screens alike)
+      const below = (fov / 2) * (w.phase === 'boss' ? 0.65 : 0.55);
+      const H = Math.sin(pitch) * dist, D = Math.cos(pitch) * dist;
+      const ahead = Math.max(3, D - H / Math.tan(pitch + below));
       lookX = w.sx * 0.45;
       lookY = 0;
-      lookZ = w.sz - (w.phase === 'boss' ? 11 : 9);
+      lookZ = w.sz - ahead;
       tx = lookX; ty = Math.sin(pitch) * dist; tz = lookZ + Math.cos(pitch) * dist;
     }
     cam.updateProjectionMatrix();
